@@ -1,0 +1,15 @@
+project: ticket-app
+keyfile: auto
+
+files:
+  - path: .env.shared
+    schema:
+      PORT:     {required: true, type: int, default: 3000, scope: shared}
+      NODE_ENV: {required: true, type: enum, allowed: [development, test, production], scope: shared}
+      API_URL:  {required: true, type: string, scope: shared}
+      API_KEY:  {required: false, type: string, scope: shared, secret: true}
+      DEV_PORT: {required: false, type: int, scope: personal}
+
+remote:
+  type: file
+  path: .envsync-remote
